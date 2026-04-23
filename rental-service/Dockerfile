@@ -3,17 +3,22 @@
 FROM gradle:8-jdk17 AS builder
 WORKDIR /app
 
-COPY gradlew ./
-COPY gradlew.bat ./
-COPY gradle/ gradle/
-COPY settings.gradle ./
-COPY vehicle-service/ vehicle-service/
-COPY customer-service/ customer-service/
-COPY billing-service/ billing-service/
-COPY rental-service/ rental-service/
+#COPY gradlew ./
+#COPY gradlew.bat ./
+#COPY gradle/ gradle/
+#COPY settings.gradle ./
+#COPY vehicle-service/ vehicle-service/
+#COPY customer-service/ customer-service/
+#COPY billing-service/ billing-service/
+#COPY rental-service/ rental-service/
+
+COPY . .
 
 RUN chmod +x gradlew
-RUN ./gradlew :rental-service:bootJar -x test --no-daemon
+#RUN ./gradlew :rental-service:bootJar -x test --no-daemon
+RUN ./gradlew build -x test --no-daemon
+
+
 
 FROM amazoncorretto:17
 WORKDIR /app
